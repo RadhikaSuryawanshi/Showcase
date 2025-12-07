@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+import QueryProvider from "@/Components/QueryProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +29,17 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+
+        <QueryProvider>
+        <div className="w-full h-screen flex flex-col">
+          <nav className="w-full h-[9%] flex justify-center gap-[70%] p-2 items-center  rounded-b-4xl  shadow-md shadow-neutral-100">
+            <div><h1 className="text-3xl font-extrabold">Showcase</h1></div>
+            <div><AnimatedThemeToggler /></div>
+          </nav>
+          
+         <main>{children}</main>
+        </div>
+        </QueryProvider>
       </body>
     </html>
   );
