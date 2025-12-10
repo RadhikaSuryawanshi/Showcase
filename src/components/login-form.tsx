@@ -18,17 +18,14 @@ import { LoginUser } from "@/lib/loginuser/login.hook";
 import { FieldDescription } from "./ui/field";
 import Link from "next/link";
 
-// 1️⃣ Create Zod schema
 const LoginSchema = z.object({
   user_email: z.string().email("Invalid email address"),
   user_password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
-// 2️⃣ Infer TS type from schema
 type LoginValues = z.infer<typeof LoginSchema>;
 
 export function LoginForm() {
-  // 3️⃣ Setup React Hook Form
   const form = useForm<LoginValues>({
     resolver: zodResolver(LoginSchema),
     defaultValues: {
@@ -39,9 +36,8 @@ export function LoginForm() {
 
   const loginMutation = LoginUser();
 
-  // 4️⃣ Submit handler
   function onSubmit(values: LoginValues) {
-    // console.log("Form Submitted:", values);
+    console.log("Form Submitted:", values);
     loginMutation.mutate(values);
   }
 

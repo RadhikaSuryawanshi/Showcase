@@ -21,7 +21,6 @@ import * as z from "zod";
 import Link from "next/link";
 import { SignupUser } from "@/lib/signupuser/signup.hook";
 
-// 1️⃣ Define Zod schema
 const signupSchema = z.object({
   user_first_name: z.string().min(1, "First name is required"),
   user_last_name: z.string().min(1, "Last name is required"),
